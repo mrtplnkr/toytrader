@@ -803,20 +803,22 @@ function MyOffersPage() {
                 <TradeStepsBar steps={buildTradeSteps(x)} climbers={buildClimbers(x)} />
                 <span className="text-[0.7em] text-text-dim">{daysAgoText(t, x.offerCreated)}</span>
                 <div className="flex items-center gap-4 w-full">
-                    {/* Both toy photos sit together on the left, overlapping
-                        slightly (classic stacked-avatar look - border-solid
-                        in the card's own background cuts a visible seam
-                        between them, since without Preflight border-style
-                        defaults to none and the border has zero effective
-                        width) with a small swap-arrows badge over the seam
-                        standing in for "this one trades for that one". */}
-                    <div className="relative shrink-0" style={{ width: '76px', height: '50px' }}>
+                    {/* Both toy photos stack vertically (top/bottom, not
+                        side-by-side), overlapping slightly - border-solid in
+                        the card's own background cuts a visible seam between
+                        them, since without Preflight border-style defaults
+                        to none and the border has zero effective width -
+                        with a small swap-arrows badge over the seam
+                        standing in for "this one trades for that one" (the
+                        icon itself is just the horizontal exchange glyph
+                        rotated 90deg, to match the vertical arrangement). */}
+                    <div className="relative shrink-0" style={{ width: '50px', height: '76px' }}>
                         <img className="absolute left-0 top-0 w-[50px] h-[50px] rounded-sm object-cover border-2 border-solid border-surface"
                             alt="offered" src={x.toyIOffered.file} />
-                        <img className="absolute left-[26px] top-0 w-[50px] h-[50px] rounded-sm object-cover border-2 border-solid border-surface z-[1]"
+                        <img className="absolute left-0 top-[26px] w-[50px] h-[50px] rounded-sm object-cover border-2 border-solid border-surface z-[1]"
                             alt="targeted" src={x.toyTargeted.file} />
-                        <div className="absolute left-[38px] top-1/2 -translate-x-1/2 -translate-y-1/2 z-[2] w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[0.55em] shadow">
-                            <FontAwesomeIcon icon={faRightLeft} />
+                        <div className="absolute left-1/2 top-[38px] -translate-x-1/2 -translate-y-1/2 z-[2] w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[0.55em] shadow">
+                            <FontAwesomeIcon icon={faRightLeft} className="rotate-90" />
                         </div>
                     </div>
                     <ul className="statusLines flex-1 min-w-0" dangerouslySetInnerHTML={{__html: x.status}}></ul>
