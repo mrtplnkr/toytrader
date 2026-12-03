@@ -17,6 +17,10 @@
   --space-1: 0.5em;
   --space-2: 1em;
   --space-3: 1.5em;
+  /* Overwritten with the real measured value by App.tsx's Layout as soon as
+     it mounts (.navBar's height varies by width/language) - this is just
+     the fallback for the brief moment before that first measurement. */
+  --header-height: 70px;
 }
 
 * {

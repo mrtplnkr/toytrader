@@ -342,6 +342,27 @@ function Layout() {
   const [showNotificationPrompt, setShowNotificationPrompt] = useState(false);
   const [enablingNotifications, setEnablingNotifications] = useState(false);
   const [showAgeProfile, setShowAgeProfile] = useState(false);
+  const navBarRef = useRef<HTMLDivElement>(null);
+
+  // .navBar is itself position:sticky (App.css), but its actual height
+  // varies - it wraps onto two rows below 600px (App.css's nav-links
+  // breakpoint) and is taller still if a translated nav label happens to be
+  // longer. Other sticky elements further down the page (e.g. myOffers.tsx's
+  // per-offer TradeStepsBar) need to stick just below it rather than
+  // guessing a fixed pixel value that would be wrong at some width/language
+  // combination - this keeps a CSS var in sync with the real measured
+  // height so they can use top: var(--header-height) instead.
+  useEffect(() => {
+    const el = navBarRef.current;
+    if (!el) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--header-height', `${el.offsetHeight}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Shown once, right after sign-in, while the browser's own permission is
   // still undecided - re-checked on every auth change (not just once on
@@ -394,7 +415,7 @@ function Layout() {
       <Bubbles />
       <Snowfall />
       <div className="relative z-10">
-        <div className="navBar">
+        <div className="navBar" ref={navBarRef}>
           <Link className="brand" to="/">
             <span className="flex flex-col items-center leading-none">
               <img src="/logo192.png" alt="ToyTrader logo" className="brandLogo" />

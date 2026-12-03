@@ -18,7 +18,15 @@ header {
   border-bottom: 1px solid var(--color-border);
   position: sticky;
   top: 0;
-  z-index: 5;
+  /* Above myOffers.tsx's per-offer sticky TradeStepsBar (z-10) - both are
+     position:sticky pinned to top:0 of their own containing block, so
+     without this the nav bar and an offer card's step bar would compete
+     for the exact same screen position once both are "stuck" at once,
+     and whichever had the higher z-index would cover the other - leaving
+     real site navigation unreachable while scrolling through myOffers.
+     Still well below true full-screen overlays/modals (900+), which
+     should keep covering the nav bar while they're open. */
+  z-index: 15;
 }
 
 .navBar .navigation {

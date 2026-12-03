@@ -316,7 +316,14 @@ function TradeStepsBar({ steps, climbers }: { steps: { key: TradeStepKey; done: 
         // scrolls normally - without its own copy, the stripe (and the
         // rounded top corners it sits on) would scroll out of view the
         // moment this bar is actually stuck, leaving a plain edge behind.
-        <div className="stickyTradeBar sticky top-0 z-10 bg-surface rounded-t -mx-5 -mt-5 px-5 pt-5 flex flex-col items-center gap-1 w-full pb-1">
+        // top: var(--header-height) (App.tsx keeps it in sync with the real
+        // site header's height) rather than top-0, so this sticks just
+        // below the global nav instead of competing with it for the same
+        // screen position - site navigation needs to stay reachable while
+        // scrolling through a long offers list, not get covered by (or
+        // itself cover) the page's own header.
+        <div className="stickyTradeBar sticky z-10 bg-surface rounded-t -mx-5 -mt-5 px-5 pt-5 flex flex-col items-center gap-1 w-full pb-1"
+            style={{ top: 'var(--header-height)' }}>
             {climbers.length > 0 &&
                 <div className="relative h-7" style={{ width: TRADE_LADDER_WIDTH_PX }}>
                     {climbers.map((c, i) => <ClimberAvatar key={c.uid} climber={c} offsetX={i === 0 ? -6 : 6} />)}
@@ -804,20 +811,18 @@ function MyOffersPage() {
                 <span className="text-[0.7em] text-text-dim">{daysAgoText(t, x.offerCreated)}</span>
                 <div className="flex items-center gap-4 w-full">
                     {/* Both toy photos stack vertically (top/bottom, not
-                        side-by-side), overlapping slightly - border-solid in
-                        the card's own background cuts a visible seam between
-                        them, since without Preflight border-style defaults
-                        to none and the border has zero effective width -
-                        with a small swap-arrows badge over the seam
+                        side-by-side) with a real gap between them now that
+                        there's room for one, rather than overlapping, with
+                        a small swap-arrows badge sitting in that gap
                         standing in for "this one trades for that one" (the
                         icon itself is just the horizontal exchange glyph
                         rotated 90deg, to match the vertical arrangement). */}
-                    <div className="relative shrink-0" style={{ width: '50px', height: '76px' }}>
-                        <img className="absolute left-0 top-0 w-[50px] h-[50px] rounded-sm object-cover border-2 border-solid border-surface"
+                    <div className="relative shrink-0" style={{ width: '50px', height: '114px' }}>
+                        <img className="absolute left-0 top-0 w-[50px] h-[50px] rounded-sm object-cover"
                             alt="offered" src={x.toyIOffered.file} />
-                        <img className="absolute left-0 top-[26px] w-[50px] h-[50px] rounded-sm object-cover border-2 border-solid border-surface z-[1]"
+                        <img className="absolute left-0 top-[64px] w-[50px] h-[50px] rounded-sm object-cover"
                             alt="targeted" src={x.toyTargeted.file} />
-                        <div className="absolute left-1/2 top-[38px] -translate-x-1/2 -translate-y-1/2 z-[2] w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[0.55em] shadow">
+                        <div className="absolute left-1/2 top-[57px] -translate-x-1/2 -translate-y-1/2 z-[1] w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[0.55em] shadow">
                             <FontAwesomeIcon icon={faRightLeft} className="rotate-90" />
                         </div>
                     </div>
