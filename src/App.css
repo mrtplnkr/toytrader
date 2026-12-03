@@ -26,6 +26,23 @@ header {
   justify-content: center;
 }
 
+/* Below this width, brand + language switcher + auth avatar alone no
+   longer reliably fit on one line together with "Pradžia"/"Ieškoti
+   žaislų" too - rather than let the nav links wrap unpredictably (and
+   sometimes visually cram against whatever's next to them right at the
+   point they stop fitting), force them onto their own full-width row
+   every time below this breakpoint. order pushes .navigation after the
+   language switcher/auth avatar (both still default order 0, so they
+   keep DOM order relative to each other and to .brand) so those three
+   stay together on the first line, with the nav links always falling
+   to a clean second line underneath instead. */
+@media (max-width: 600px) {
+  .navBar .navigation {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
 .navBar .brand {
   display: flex;
   align-items: center;
