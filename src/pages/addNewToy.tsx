@@ -351,11 +351,23 @@ function AddNew() {
             <div className="flex items-center gap-2">
               <input id="ageMin" type="number" min={0} max={MAX_TOY_AGE} className="w-[5em]"
                 placeholder={t('addNewToy:ageFromPlaceholder')}
-                value={ageMin} onChange={(e) => setAgeMin(e.target.value)} />
+                value={ageMin} onChange={(e) => {
+                  // A toy age can't be negative - strip any minus sign the
+                  // moment it's typed (e.g. "-10" -> "10") instead of only
+                  // catching it at submit.
+                  setAgeMin(e.target.value.replace(/-/g, ''));
+                }} />
               <span className="text-text-dim">{t('addNewToy:ageRangeTo')}</span>
               <input id="ageMax" type="number" min={0} max={MAX_TOY_AGE} className="w-[5em]"
                 placeholder={t('addNewToy:ageToPlaceholder')}
-                value={ageMax} onChange={(e) => setAgeMax(e.target.value)} />
+                value={ageMax} onChange={(e) => {
+                  // The max/min HTML attributes alone don't stop a typed
+                  // (as opposed to stepper-clicked) value from exceeding
+                  // them in every browser - clamp it the moment it's typed
+                  // instead of only catching it at submit.
+                  const num = Number(e.target.value);
+                  setAgeMax(!Number.isNaN(num) && num > MAX_TOY_AGE ? String(MAX_TOY_AGE) : e.target.value);
+                }} />
               <span className="text-text-dim text-[0.85em]">{t('addNewToy:ageRangeYears')}</span>
             </div>
           </div>

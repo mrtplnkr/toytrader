@@ -159,7 +159,11 @@ function ListPage() {
           onScreen: true
         }
       });
-      navigate('/history');
+      // Closes the full-screen toy view and drops back into the browsing
+      // grid - previously navigated to /history instead, taking the user
+      // away from /list entirely right after they'd just been looking
+      // through it.
+      setSelectedToyId(undefined);
     } catch (e: any) {
       Store.addNotification({
         title: t('common:toast.actionFailedTitle'),
