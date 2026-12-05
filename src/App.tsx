@@ -433,9 +433,18 @@ function Layout() {
             </li>
           </ul>
 
-          <LanguageSwitcher />
-
-          <Auth />
+          {/* Grouped together (not two separate flex children of .navBar)
+              so they always wrap as one unit, with margin-left:auto on the
+              group itself - not relying on .navBar's justify-content,
+              which (on a very narrow screen, e.g. a Fold 2's ~300px cover
+              display) could leave the language switcher and avatar alone
+              together on their own wrapped line, where space-between has
+              nothing left to distribute against and collapses them to the
+              start (left) of that line instead of the right. */}
+          <div className="flex items-center gap-[0.5em] ml-auto">
+            <LanguageSwitcher />
+            <Auth />
+          </div>
         </div>
 
         <main>

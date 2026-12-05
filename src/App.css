@@ -11,7 +11,12 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  /* Not space-between: on a very narrow screen (e.g. a Fold 2's ~300px
+     cover display) that can leave the language-switcher+avatar group
+     alone on its own wrapped line with nothing left to distribute
+     against, collapsing it to the start (left) instead of staying on
+     the right - margin-left:auto on that group (App.tsx) handles the
+     left/right split instead, robustly regardless of how things wrap. */
   gap: 0.5em 1em;
   padding: 0.75em 1.5em;
   background: var(--color-surface);
