@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../firebase-config";
 import { useTranslation } from "react-i18next";
 import { useContextSelector } from "use-context-selector";
 import { GoodAppContext } from "../hooks/context";
@@ -17,6 +20,13 @@ function ToyViewPage() {
 
     const toys = useContextSelector(GoodAppContext, (state: any) => state.toys);
     const ratings = useContextSelector(GoodAppContext, (state: any) => state.ratings);
+
+    // Signed-out visitors (the usual case for a shared link) go through
+    // /login first - it returns to state.from after sign-in/sign-up, the
+    // same contract RequireAuth uses - so they land on the trade flow
+    // ready to make an offer instead of a browse-only /list.
+    const [signedIn, setSignedIn] = useState(!!auth.currentUser);
+    useEffect(() => onAuthStateChanged(auth, (user) => setSignedIn(!!user)), []);
 
     const toy = toys.find((x: Toy) => x.id === toyId);
 
@@ -41,7 +51,10 @@ function ToyViewPage() {
             </ul>
             {toy.lockedByOfferId &&
                 <p className="text-[0.85em] text-text-dim m-0 text-center">{t('toyView:alreadyTraded')}</p>}
-            <Link to={`/list?toyId=${toy.id}`} className="btn-primary no-underline text-center">
+            <Link
+                to={signedIn ? `/list?toyId=${toy.id}` : '/login'}
+                state={signedIn ? undefined : { from: { pathname: '/list', search: `?toyId=${toy.id}` } }}
+                className="btn-primary no-underline text-center">
                 {t('toyView:signInToTrade')}
             </Link>
         </div>

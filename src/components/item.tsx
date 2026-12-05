@@ -94,7 +94,7 @@ function Item(props: Props) {
             </p>}
             <div className="relative inline-block w-full">
                 <img alt={props.title} src={props.file} onClick={openLightbox}
-                    className={hasGallery ? "cursor-pointer" : undefined} />
+                    className={hasGallery ? "cursor-pointer w-full" : "w-full"} />
                 {props.video &&
                     <button
                         className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-bg/70 text-white flex items-center justify-center text-[1.2em] hover:bg-bg/85"
