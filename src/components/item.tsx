@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { memo, MouseEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Toy } from "../types/toy";
+import ShareMenu from "./shareMenu";
 
 const SITE_URL = "https://toystrader-a494f.web.app";
 
@@ -38,24 +39,11 @@ function Item(props: Props) {
         setLightboxIndex(videoIndex);
     };
 
+    const [shareOpen, setShareOpen] = useState(false);
+
     const shareToy = (e: MouseEvent) => {
         e.stopPropagation();
-        const text = t('item:shareText', { title: props.title });
-        // /viewToy/<id> is the canonical per-toy URL - a Cloud Function
-        // (functions/src/toyShareCard.ts's viewToyPage, routed via the
-        // Hosting rewrite in firebase.json) serves this toy's own Open
-        // Graph title/image to link-preview crawlers (Facebook/Messenger's
-        // included), and the real, public app (src/pages/toyView.tsx, no
-        // sign-in needed) to everyone else at this exact same URL - so
-        // however this link ends up getting shared (this button, or a
-        // visitor copying/re-sharing it themselves from their address bar),
-        // the preview is always this toy's, never the generic site-wide
-        // one. Always goes straight to Facebook's own share dialog -
-        // navigator.share hands off to whatever the OS offers, which often
-        // doesn't even list Facebook as an option.
-        const shareUrl = `${SITE_URL}/viewToy/${props.id}`;
-        const fbShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(text)}`;
-        window.open(fbShareUrl, '_blank', 'noopener,noreferrer');
+        setShareOpen(true);
     };
 
     const openLightbox = (e: MouseEvent) => {
@@ -115,6 +103,15 @@ function Item(props: Props) {
                 <button className="self-center" onClick={() => props.addRemoveWish(props)}>
                     {props.wished ? t('item:wished') : t('item:wish')}</button>
             </div>} */}
+
+            {shareOpen &&
+                // /viewToy/<id> is the canonical per-toy URL - its preview
+                // (this toy's title + photo) is served to any app that
+                // fetches it by functions/src/toyShareCard.ts's viewToyPage.
+                <ShareMenu
+                    url={`${SITE_URL}/viewToy/${props.id}`}
+                    text={t('item:shareText', { title: props.title })}
+                    onClose={() => setShareOpen(false)} />}
 
             {lightboxIndex !== undefined &&
                 <div className="fixed inset-0 z-[1000] flex flex-col items-center justify-center gap-4 bg-bg/90 backdrop-blur-sm"

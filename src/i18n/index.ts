@@ -72,6 +72,9 @@ import errorBoundaryRu from '../locales/ru/errorBoundary.json';
 import toyViewEn from '../locales/en/toyView.json';
 import toyViewLt from '../locales/lt/toyView.json';
 import toyViewRu from '../locales/ru/toyView.json';
+import shareEn from '../locales/en/share.json';
+import shareLt from '../locales/lt/share.json';
+import shareRu from '../locales/ru/share.json';
 
 export const SUPPORTED_LANGUAGES = ['en', 'lt', 'ru'] as const;
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
@@ -108,7 +111,7 @@ i18next
       'common', 'login', 'auth', 'about', 'disclaimer', 'item', 'parcelMachinePicker',
       'myToys', 'inPost', 'list', 'shipmentResult', 'help', 'addNewToy', 'addNewOffer', 'profile',
       'myOffers', 'public', 'privacy', 'deleteData', 'tradeConsent', 'ageProfile',
-      'hopGame', 'errorBoundary', 'toyView',
+      'hopGame', 'errorBoundary', 'toyView', 'share',
     ],
     defaultNS: 'common',
     resources: {
@@ -118,7 +121,7 @@ i18next
         list: listEn, shipmentResult: shipmentResultEn, help: helpEn, addNewToy: addNewToyEn,
         addNewOffer: addNewOfferEn, profile: profileEn, myOffers: myOffersEn, public: publicEn,
         privacy: privacyEn, deleteData: deleteDataEn, tradeConsent: tradeConsentEn, ageProfile: ageProfileEn,
-        hopGame: hopGameEn, errorBoundary: errorBoundaryEn, toyView: toyViewEn,
+        hopGame: hopGameEn, errorBoundary: errorBoundaryEn, toyView: toyViewEn, share: shareEn,
       },
       lt: {
         common: commonLt, login: loginLt, auth: authLt, about: aboutLt, disclaimer: disclaimerLt,
@@ -126,7 +129,7 @@ i18next
         list: listLt, shipmentResult: shipmentResultLt, help: helpLt, addNewToy: addNewToyLt,
         addNewOffer: addNewOfferLt, profile: profileLt, myOffers: myOffersLt, public: publicLt,
         privacy: privacyLt, deleteData: deleteDataLt, tradeConsent: tradeConsentLt, ageProfile: ageProfileLt,
-        hopGame: hopGameLt, errorBoundary: errorBoundaryLt, toyView: toyViewLt,
+        hopGame: hopGameLt, errorBoundary: errorBoundaryLt, toyView: toyViewLt, share: shareLt,
       },
       ru: {
         common: commonRu, login: loginRu, auth: authRu, about: aboutRu, disclaimer: disclaimerRu,
@@ -134,7 +137,7 @@ i18next
         list: listRu, shipmentResult: shipmentResultRu, help: helpRu, addNewToy: addNewToyRu,
         addNewOffer: addNewOfferRu, profile: profileRu, myOffers: myOffersRu, public: publicRu,
         privacy: privacyRu, deleteData: deleteDataRu, tradeConsent: tradeConsentRu, ageProfile: ageProfileRu,
-        hopGame: hopGameRu, errorBoundary: errorBoundaryRu, toyView: toyViewRu,
+        hopGame: hopGameRu, errorBoundary: errorBoundaryRu, toyView: toyViewRu, share: shareRu,
       },
     },
     interpolation: { escapeValue: false },
